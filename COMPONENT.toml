@@ -1,17 +1,17 @@
 [component]
-name = "kernel-headers"
+name = "SigmaOS-kernel-headers"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS kernel-headers component"
+description = "UAPI header index: parse linux/*.h defines/enums/structs, symbol DB, header generation"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["uapi-parser", "symbol-index", "header-renderer"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "16 tests green; CLI e2e verified (parse/render/index/find/show/demo on futex.h fixture)"
+next_milestone = "conditional evaluation, typedef/union, bitfields, /usr/include discovery"

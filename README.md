@@ -1,29 +1,57 @@
-# kernel-headers
+# SigmaOS-kernel-headers
 
-SigmaOS kernel-headers component
+UAPI header index — parse `linux/*.h`-style headers into a symbol
+database and regenerate canonical header text.
 
 - **Category:** System Services
 - **Engine:** kernel-headers
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** uapi-parser, symbol-index, header-renderer
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## What it does
+
+- **`parse_header`** — extracts the UAPI C subset: object-like
+  `#define NAME value` (function-like macros skipped), `enum` blocks
+  with explicit/implicit members, `struct` blocks with field decls;
+  `//` and `/* */` comments stripped; `#` preprocessor lines tracked
+  but not evaluated; unterminated blocks → typed `HeaderError`.
+- **`SymbolIndex`** — header-path → `HeaderSymbols` map with
+  `find_defines` substring search and exact `define` lookup.
+- **`render_symbols`** — canonical header regeneration (defines,
+  enums with values, structs with `;`-terminated fields).
+- Serde JSON throughout for index persistence.
+
+## CLI
+
+```sh
+sigmaos-kernel-headers parse /usr/include/linux/futex.h
+sigmaos-kernel-headers render futex.h > futex.gen.h
+sigmaos-kernel-headers index /usr/include/linux index.json
+sigmaos-kernel-headers find index.json FUTEX
+sigmaos-kernel-headers show index.json FUTEX_WAKE
+sigmaos-kernel-headers demo
+```
+
+## Honest limits
+
+Parses the UAPI subset only — no preprocessor evaluation
+(`#ifdef`/`#if` expressions are preserved as opaque lines), no macro
+expansion, no typedef/union/bitfield layout. Complements
+`SigmaOS-kernel-linux` (syscall ABI/errno metadata) and
+`SigmaOS-kernel-module` (kmod database tooling).
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy --all-targets --all-features -- -D warnings
+cargo fmt --all -- --check
 ```
 
-## Contract
-
-This component declares its interface in `COMPONENT.toml`:
-
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+multi-repository component ecosystem.
 
 ## License
 
