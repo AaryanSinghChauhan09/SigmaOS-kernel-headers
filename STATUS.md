@@ -23,3 +23,16 @@ Single mechanism-only module over the fleet `ComponentLifecycle` scaffold; pure 
 ## 4. Honest limits & scope split
 
 UAPI-subset parser only — no cpp evaluation. Distinct from `SigmaOS-kernel-linux` (ABI metadata), `SigmaOS-kernel-module` (module DB), `SigmaOS-kernel-cmdline` (boot params).
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Beta`
+- **Next milestone:** conditional evaluation, typedef/union, bitfields, /usr/include discovery
+- **Test evidence:** 16 tests green; CLI e2e verified (parse/render/index/find/show/demo on futex.h fixture)
+- Declared next milestone: conditional evaluation, typedef/union, bitfields, /usr/include discovery
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
