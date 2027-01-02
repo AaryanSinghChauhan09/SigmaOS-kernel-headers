@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! kernel-headers — UAPI header index CLI.
 //!
 //! Commands:
