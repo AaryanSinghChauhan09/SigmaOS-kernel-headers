@@ -1,6 +1,7 @@
 ## SigmaOS-kernel-headers
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-kernel-headers — Development Plan
 - [KERNEL-HEADERS_Wiki](KERNEL-HEADERS_Wiki.md) — SigmaOS-kernel-headers Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-kernel-headers — Regression Matrix
 - [SIGMAOS-KERNEL-HEADERS_Wiki](SIGMAOS-KERNEL-HEADERS_Wiki.md) — SigmaOS-SigmaOS-kernel-headers Component Wiki
